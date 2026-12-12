@@ -78,6 +78,17 @@ function formatAppointmentDateTime(
   return `${formatDatetime(start, { noToday: true })} – ${formatDatetime(end, { noToday: true })}`;
 }
 
+function formatIssuedDate(dateIssued?: number | null): string {
+  if (dateIssued == null) {
+    return FALLBACK_VALUE;
+  }
+  const parsed = new Date(dateIssued);
+  if (Number.isNaN(parsed.getTime())) {
+    return FALLBACK_VALUE;
+  }
+  return formatDate(parsed, { time: false, noToday: true });
+}
+
 function getProviderDisplay(appointment: Appointment): string {
   const providers = appointment.providers;
   if (!Array.isArray(providers) || providers.length === 0) {
@@ -130,6 +141,7 @@ const AppointmentDetailsContent: React.FC<AppointmentDetailsContentProps> = ({ a
     : FALLBACK_VALUE;
   const recurringLabel =
     appointment.recurring === true ? t('yes', 'Yes') : appointment.recurring === false ? t('no', 'No') : FALLBACK_VALUE;
+  const dateIssued = formatIssuedDate(appointment.dateAppointmentScheduled);
   const note = appointment.comments?.trim() || FALLBACK_VALUE;
   const statusTagType = appointment.status
     ? (STATUS_TAG_TYPES[appointment.status] ?? DEFAULT_STATUS_TAG_TYPE)
@@ -196,6 +208,7 @@ const AppointmentDetailsContent: React.FC<AppointmentDetailsContentProps> = ({ a
               )
             }
           />
+          <DetailItem label={t('dateIssued', 'Date issued')} value={dateIssued} />
         </dl>
 
         <dl className={styles.noteSection}>

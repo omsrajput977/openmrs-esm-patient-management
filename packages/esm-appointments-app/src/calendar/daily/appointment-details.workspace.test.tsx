@@ -42,7 +42,7 @@ function createMockAppointment(overrides: Partial<Appointment> = {}): Appointmen
       uuid: 'e2ec9cf0-ec38-4d2b-af6c-59c82fa30b90',
     },
     startDateTime: new Date('2026-06-09T09:00:00').getTime(),
-    dateAppointmentScheduled: null,
+    dateAppointmentScheduled: new Date('2026-06-01T00:00:00').getTime(),
     status: AppointmentStatus.SCHEDULED,
     voided: false,
     extensions: {},
@@ -116,6 +116,7 @@ describe('AppointmentDetailsWorkspace', () => {
     expectDetailValue(/^Appointment type$/i, 'Scheduled');
     expectDetailValue(/^Recurring Appointment$/i, 'No');
     expectDetailValue(/^Status$/i, 'Scheduled');
+    expectDetailValue(/^Date issued$/i, '01-Jun-2026');
     expectDetailValue(/^Note$/i, 'Patient requires follow-up lab review.');
   });
 
@@ -235,6 +236,7 @@ describe('AppointmentDetailsWorkspace', () => {
     expectDetailValue(/^Appointment type$/i, '--');
     expectDetailValue(/^Recurring Appointment$/i, '--');
     expectDetailValue(/^Status$/i, '--');
+    expectDetailValue(/^Date issued$/i, '--');
     expectDetailValue(/^Note$/i, '--');
 
     expect(screen.queryByText(/undefined|null|Invalid Date/i)).not.toBeInTheDocument();
